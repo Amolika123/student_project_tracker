@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="/student/{{ student_id }}" class="back">← Back to profile</a>
+        <h1>Add Project</h1>
+        <form method="POST" action="/add-project" class="form">
+            <input type="hidden" name="student_id" value="{{ student_id }}">
+            <label>Title</label>
+            <input type="text" name="title" required>
+            <label>Description</label>
+            <textarea name="description" rows="3"></textarea>
+            <label>Tech Used</label>
+            <input type="text" name="tech_used" placeholder="e.g. Python, MySQL">
+            <label>Status</label>
+            <select name="status">
+                <option value="ongoing">Ongoing</option>
+                <option value="completed">Completed</option>
+                <option value="abandoned">Abandoned</option>
+            </select>
+            <label>Start Date</label>
+            <input type="date" name="start_date">
+            <button type="submit" class="btn">Add Project</button>
+        </form>
+    </div>
+</body>
+</html>
